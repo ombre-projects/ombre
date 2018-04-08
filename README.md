@@ -1,4 +1,4 @@
-# Ombre
+# SolaceCoin
 
 ## Development Resources
 
