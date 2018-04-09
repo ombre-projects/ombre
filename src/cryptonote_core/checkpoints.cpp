@@ -159,19 +159,11 @@ namespace cryptonote
 
   bool checkpoints::init_default_checkpoints()
   {
-    //ADD_CHECKPOINT(1,     "82e8f378ea29d152146b6317903249751b809e97c0b6655f86e120b9de95c38a");
-    //ADD_CHECKPOINT(10,    "e097b62bba41e5fd583d3a68de074cddd77c85a6158b031d963232146494a2d6");
-    //ADD_CHECKPOINT(100,   "f3bd44c626cc12d449183ca84b58615d792523ba229385ff6717ab29a3e88926");
-    //ADD_CHECKPOINT(1000,  "d284c992cb570f86c2e0bcfaa552b1d73bd40417e1c2a40f82bc6432217f0873");
-    //ADD_CHECKPOINT(3000,  "81e040955b710dc5a5056668c4eaf3fbc4da2f72c0a63763250ede32a92e0f06");
-    //ADD_CHECKPOINT(5000,  "e838c077bc66356d9bb321d4eb60f0851ef766f0619ddc4c6568a0f149aacea0");
-    //ADD_CHECKPOINT(10000, "360b96c3d0a5202c548672d550700d982ca15ad5627f70bce0a89dda840b3611");
-    //ADD_CHECKPOINT(15000, "94c86b344fe2765727067997f45ca289b71ce9279ecc245c8216f94fdefb33bc");
-    //ADD_CHECKPOINT(20000, "603a45b60dd92ef4524c80d58411d09480b4668c54bc08dd651d838832bd399e");
-    //ADD_CHECKPOINT(20251, "08f1086be149c18dece35b5bf0220aeb3ff8c5f01192838db8ca5a685f42d041");
-    //ADD_CHECKPOINT(50000, "ae36641cf06ed788375bfb32f0038cbcd98f1d7bfb09937148fb1a57c6b52dd8");
-    //ADD_CHECKPOINT(75000, "b26f4e1225569da282b77659020bace52e5e89abbdee33e9e52266b1e71803a5");
-
+    ADD_CHECKPOINT(1,   "70993660d8935714ccc7f5ffbb2a270954b38033e1288e72846a8ac23c674d3b");
+    ADD_CHECKPOINT(10,  "370ef03bafc23e96cc3b8075d9b11d637363a87d6961e6a0497ec32cecb46750");
+    ADD_CHECKPOINT(100, "b31ac0e238926c24a209479e9d85f2567cd80402efa3ff7ffa074ac979e687d5");
+    ADD_CHECKPOINT(200, "32b2909e2d2b82c7cdfea6284152ca2f29475bfeddaf1e3b040d470c369c7016");
+    ADD_CHECKPOINT(500, "4c8af01873e68644eca9334c2407387988d9ccf731519516c0512b59da53319b");
     return true;
   }
 
@@ -209,20 +201,16 @@ namespace cryptonote
 
   bool checkpoints::load_checkpoints_from_dns(bool testnet)
   {
-    // All SumoPulse domains have DNSSEC on and valid
+    // All OmbrePulse domains have DNSSEC on and valid
     static const std::vector<std::string> dns_urls =
     {
-	"checkpoints.sumopulse.stream"
-	, "checkpoints.sumopulse.download"
-	, "checkpoints.sumopulse.win"
-	, "checkpoints.sumopulse.bid"
+      "checkpoints1.cryptonote.rocks",
+      "checkpoints2.cryptonote.rocks",
+      "checkpoints3.cryptonote.rocks"
     };
 
     static const std::vector<std::string> testnet_dns_urls = {
-	"testpoints.sumopulse.stream"
-	, "testpoints.sumopulse.download"
-	, "testpoints.sumopulse.win"
-	, "testpoints.sumopulse.bid"
+    "testpoints.ombre.io"
     };
 
     std::vector<std::vector<std::string> > records;
@@ -279,7 +267,7 @@ namespace cryptonote
 
     if (num_valid_records < 2)
     {
-      LOG_PRINT_L0("WARNING: no two valid SumoPulse DNS checkpoint records were received");
+      LOG_PRINT_L0("WARNING: no two valid OmbrePule DNS checkpoint records were received");
       return true;
     }
 
@@ -301,7 +289,7 @@ namespace cryptonote
 
     if (good_records_index < 0)
     {
-      LOG_PRINT_L0("WARNING: no two SumoPulse DNS checkpoint records matched");
+      LOG_PRINT_L0("WARNING: no two OmbrePule DNS checkpoint records matched");
       return true;
     }
 
